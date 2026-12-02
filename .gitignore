@@ -8,7 +8,9 @@
 output/
 *.m4a
 *.txt
-*.md
+# Keep README and docs, ignore meeting notes
+!README.md
+!docs/
 
 # Python
 __pycache__/
@@ -21,8 +23,9 @@ __pycache__/
 env/
 venv/
 
-# Config (may contain local paths)
-config/
+# Config (sample config OK, user config ignored)
+config/summarizer-config.json
+config/*.json.example
 
 # Hark build
 hark/.build/
