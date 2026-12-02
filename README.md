@@ -179,4 +179,4 @@ MIT License - See [LICENSE](LICENSE) file
 
 Eric Stevens ([@shindiggety](https://github.com/shindiggety))
 
-Built for Nextcloud Sales Engineer workflow - record prospect meetings, extract action items, and stay organized.
+A privacy-first meeting assistant for macOS - record prospect meetings, extract action items, and stay organized.
