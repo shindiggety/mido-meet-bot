@@ -31,11 +31,7 @@ RESPONSE=$(curl -s -X POST "$REMOTE_URL/start" \
   -d "{\"audio\":\"$AUDIO_FILE\",\"transcript\":\"$TRANSCRIPT_FILE\",\"system\":true,\"mic\":true,\"mix\":true}")
 
 if [[ "$RESPONSE" == *"recording"* ]] || [[ "$RESPONSE" == *"state"* ]]; then
-  echo ""
-  echo "Audio: meet_$TIMESTAMP.m4a"
-  echo "Transcript: meet_$TIMESTAMP.txt"
-  echo ""
-  echo "✅ Recording started - meet_$TIMESTAMP"
+  echo "✅ Recording started"
 else
   echo "❌ Failed to start recording"
   echo "Response: $RESPONSE"

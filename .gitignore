@@ -30,6 +30,7 @@ config/*.json.example
 # Hark build
 hark/.build/
 hark/models/
+hark/
 
 # IDE
 .idea/
