@@ -5,7 +5,7 @@
 MEETING_BOT="/Users/eric/Projects/mido-meet-bot"
 HARK="$MEETING_BOT/hark/.build/release/hark"
 REMOTE_URL="http://localhost:8473"
-OUTPUT_DIR="$MEETING_BOT/output/transcripts"
+OUTPUT_DIR="$MEETING_BOT/output"
 
 # Ensure output directory exists
 mkdir -p "$OUTPUT_DIR"
@@ -28,10 +28,10 @@ alias meet-status='curl -s '"$REMOTE_URL"'/status | python3 -m json.tool'
 alias meet-go='hark-start-service && sleep 1 && meet-start'
 
 # Show last transcript
-alias meet-last='ls -t '"$MEETING_BOT"'/output/transcripts/meet_*.txt 2>/dev/null | head -1 | xargs cat'
+alias meet-last='ls -t '"$MEETING_BOT"'/output/meet_*.txt 2>/dev/null | head -1 | xargs cat'
 
 # List recent recordings
-alias meet-list='ls -lht '"$MEETING_BOT"'/output/transcripts/meet_*.txt 2>/dev/null | head -10'
+alias meet-list='ls -lht '"$MEETING_BOT"'/output/meet_*.txt 2>/dev/null | head -10'
 
 # Summarize meeting with AI
 alias meet-summarize='python3 '"$MEETING_BOT"'/scripts/summarize-meeting.py --latest'
