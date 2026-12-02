@@ -286,7 +286,7 @@ def main():
     # Get transcript path
     if sys.argv[1] == "--latest":
         # Find most recent transcript
-        transcript_dir = Path(__file__).parent.parent / "output" / "transcripts"
+        transcript_dir = Path(__file__).parent.parent / "output"
         transcripts = sorted(transcript_dir.glob("meet_*.txt"), key=lambda p: p.stat().st_mtime, reverse=True)
         if not transcripts:
             print("❌ No transcripts found")
