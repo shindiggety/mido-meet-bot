@@ -27,8 +27,11 @@ if [[ -n "$LATEST_SUMMARY" ]]; then
   open "$LATEST_SUMMARY"
   echo "✅ Summary opened in editor"
 else
-  echo "⚠️ No transcript found - check microphone permissions"
-  echo "Grant access in System Settings → Privacy & Security → Microphone"
+  echo "⚠️ No transcript found"
+  echo "Grant permissions in System Settings:"
+  echo "  • Privacy & Security → Screen Recording → Terminal (for system audio)"
+  echo "  • Privacy & Security → Microphone → Terminal (if using mic)"
+  echo "Then restart: bash scripts/hark-remote.sh stop && bash scripts/hark-remote.sh start"
 fi
 
 # Send notification

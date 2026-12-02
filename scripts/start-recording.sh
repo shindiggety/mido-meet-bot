@@ -28,7 +28,7 @@ TRANSCRIPT_FILE="$OUTPUT_DIR/meet_$TIMESTAMP.txt"
 # Start recording
 RESPONSE=$(curl -s -X POST "$REMOTE_URL/start" \
   -H "Content-Type: application/json" \
-  -d "{\"audio\":\"$AUDIO_FILE\",\"transcript\":\"$TRANSCRIPT_FILE\",\"system\":true,\"mic\":true,\"mix\":true}")
+  -d "{\"audio\":\"$AUDIO_FILE\",\"transcript\":\"$TRANSCRIPT_FILE\",\"system\":true,\"mic\":false,\"mix\":true}")
 
 if [[ "$RESPONSE" == *"recording"* ]] || [[ "$RESPONSE" == *"state"* ]]; then
   echo "✅ Recording started"
