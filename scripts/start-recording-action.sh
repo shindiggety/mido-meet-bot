@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Actual recording action - called by start-recording.sh
-# This runs in background and shows its own toast when done
+# This runs in background - no toast output (macOS shows mic icon in toolbar)
 
 REMOTE_URL="http://localhost:8473"
 OUTPUT_DIR="/Users/eric/Projects/mido-meet-bot/output"
@@ -24,7 +24,8 @@ RESPONSE=$(curl -s -X POST "$REMOTE_URL/start" \
   -d "{\"audio\":\"$AUDIO_FILE\",\"transcript\":\"$TRANSCRIPT_FILE\",\"system\":true,\"mic\":false,\"mix\":true}")
 
 if [[ "$RESPONSE" == *"recording"* ]] || [[ "$RESPONSE" == *"state"* ]]; then
-  echo "✅ Recording started"
+  # No toast output - macOS shows mic icon in toolbar
+  :
 else
   echo "❌ Failed to start recording"
   echo "Response: $RESPONSE"
