@@ -10,7 +10,8 @@
 REMOTE_URL="http://localhost:8473"
 OUTPUT_DIR="/Users/eric/Projects/mido-meet-bot/output"
 
-echo -e "## 🎙️ Starting Meeting Recording\n"
+# Show immediate feedback
+echo "⏳ Recording starting..."
 
 # Start service if needed
 SERVICE_STATUS=$(curl -s "$REMOTE_URL/status" 2>/dev/null)

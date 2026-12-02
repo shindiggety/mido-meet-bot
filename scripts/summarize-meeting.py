@@ -358,6 +358,11 @@ def main():
     # Generate markdown
     markdown = format_markdown_notes(analysis, str(transcript_path), speakers, context)
     
+    # Append full transcript
+    with open(transcript_path) as f:
+        transcript_content = f.read()
+    markdown += f"\n\n---\n\n## Full Transcript\n\n```\n{transcript_content}\n```\n"
+    
     # Save output
     output_dir = Path(config["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
