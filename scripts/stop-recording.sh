@@ -32,6 +32,8 @@ else
   echo "  • Privacy & Security → Screen Recording → Terminal (for system audio)"
   echo "  • Privacy & Security → Microphone → Terminal (if using mic)"
   echo "Then restart: bash scripts/hark-remote.sh stop && bash scripts/hark-remote.sh start"
+  echo ""
+  echo "Recording stopped - reviewing now"
 fi
 
 # Send notification
