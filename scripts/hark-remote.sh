@@ -1,9 +1,9 @@
 #!/bin/bash
 # Start/Stop Hark Remote Control Service
 
-HARK="/Users/eric/Projects/meeting-bot/hark/.build/release/hark"
-PIDFILE="/Users/eric/Projects/meeting-bot/config/hark-remote.pid"
-LOGFILE="/Users/eric/Projects/meeting-bot/output/hark-remote.log"
+HARK="/Users/eric/Projects/mido-meet-bot/hark/.build/release/hark"
+PIDFILE="/Users/eric/Projects/mido-meet-bot/config/hark-remote.pid"
+LOGFILE="/Users/eric/Projects/mido-meet-bot/output/hark-remote.log"
 
 case "$1" in
   start)

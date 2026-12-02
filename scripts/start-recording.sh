@@ -1,6 +1,6 @@
 #!/bin/bash
 # @raycast.schemaVersion 1
-# @raycast.title 🎙️ Start Meeting Recording
+# @raycast.title Start Meeting Recording
 # @raycast.mode silent
 # @raycast.packageName Mido Meet Bot
 # @raycast.icon 🎙️
@@ -8,7 +8,7 @@
 # @raycast.author Eric Stevens
 
 REMOTE_URL="http://localhost:8473"
-OUTPUT_DIR="/Users/eric/Projects/meeting-bot/output"
+OUTPUT_DIR="/Users/eric/Projects/mido-meet-bot/output"
 
 echo -e "## 🎙️ Starting Meeting Recording\n"
 
@@ -16,7 +16,7 @@ echo -e "## 🎙️ Starting Meeting Recording\n"
 SERVICE_STATUS=$(curl -s "$REMOTE_URL/status" 2>/dev/null)
 if [[ ! "$SERVICE_STATUS" == *"running"* ]]; then
   echo "📡 Starting remote control service..."
-  /Users/eric/Projects/meeting-bot/scripts/hark-remote.sh start
+  /Users/eric/Projects/mido-meet-bot/scripts/hark-remote.sh start
   sleep 2
 fi
 

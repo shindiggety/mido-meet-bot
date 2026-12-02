@@ -2,7 +2,7 @@
 # Stop recording, wait for transcript, generate summary, and open in editor
 
 REMOTE_URL="http://localhost:8473"
-MEETING_BOT="/Users/eric/Projects/meeting-bot"
+MEETING_BOT="/Users/eric/Projects/mido-meet-bot"
 OUTPUT_DIR="$MEETING_BOT/output/transcripts"
 SUMMARY_DIR="$MEETING_BOT/output/summaries"
 

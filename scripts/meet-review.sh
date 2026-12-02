@@ -1,7 +1,7 @@
 #!/bin/bash
 # Quick review of latest meeting summary
 
-SUMMARY_DIR="/Users/eric/Projects/meeting-bot/output/summaries"
+SUMMARY_DIR="/Users/eric/Projects/mido-meet-bot/output/summaries"
 
 # Find most recent summary
 LATEST=$(ls -t "$SUMMARY_DIR"/meeting-notes-*.md 2>/dev/null | head -1)

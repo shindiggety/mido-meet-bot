@@ -9,7 +9,7 @@
 
 COMMAND="${1:-status}"
 REMOTE_URL="http://localhost:8473"
-ALIAS_FILE="/Users/eric/Projects/meeting-bot/scripts/meeting-aliases.sh"
+ALIAS_FILE="/Users/eric/Projects/mido-meet-bot/scripts/meeting-aliases.sh"
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -29,7 +29,7 @@ case "$COMMAND" in
     SERVICE_STATUS=$(curl -s "$REMOTE_URL/status" 2>/dev/null)
     if [[ ! "$SERVICE_STATUS" == *"running"* ]]; then
       echo "📡 Starting remote control service..."
-      /Users/eric/Projects/meeting-bot/scripts/hark-remote.sh start
+      /Users/eric/Projects/mido-meet-bot/scripts/hark-remote.sh start
       sleep 2
     fi
     
@@ -62,13 +62,13 @@ case "$COMMAND" in
       echo ""
       
       # Find latest transcript
-      LATEST=$(ls -t /Users/eric/Projects/meeting-bot/output/transcripts/meet_*.txt 2>/dev/null | head -1)
+      LATEST=$(ls -t /Users/eric/Projects/mido-meet-bot/output/transcripts/meet_*.txt 2>/dev/null | head -1)
       if [[ -n "$LATEST" ]]; then
         FILENAME=$(basename "$LATEST")
         echo "**Transcript:** \`$FILENAME\`"
         echo ""
         echo "📝 Generating summary..."
-        cd /Users/eric/Projects/meeting-bot
+        cd /Users/eric/Projects/mido-meet-bot
         python3 scripts/summarize-meeting.py --latest 2>&1 | tail -5
         echo ""
         echo "💡 Summary saved and opened in editor"
@@ -99,7 +99,7 @@ case "$COMMAND" in
     
     echo ""
     echo "### Recent Recordings"
-    ls -lt /Users/eric/Projects/meeting-bot/output/transcripts/meet_*.txt 2>/dev/null | head -5 | while read line; do
+    ls -lt /Users/eric/Projects/mido-meet-bot/output/transcripts/meet_*.txt 2>/dev/null | head -5 | while read line; do
       FILENAME=$(echo "$line" | awk '{print $NF}' | xargs basename)
       SIZE=$(echo "$line" | awk '{print $5}')
       echo "- \`$FILENAME\` ($SIZE bytes)"
@@ -108,13 +108,13 @@ case "$COMMAND" in
     
   summarize|summary)
     echo -e "${BLUE}Generating AI summary...${NC}\n"
-    cd /Users/eric/Projects/meeting-bot
+    cd /Users/eric/Projects/mido-meet-bot
     python3 scripts/summarize-meeting.py --latest 2>&1 | tail -10
     ;;
     
   review)
     echo -e "${BLUE}Opening latest summary for review...${NC}\n"
-    LATEST_SUMMARY=$(ls -t /Users/eric/Projects/meeting-bot/output/summaries/*.md 2>/dev/null | head -1)
+    LATEST_SUMMARY=$(ls -t /Users/eric/Projects/mido-meet-bot/output/summaries/*.md 2>/dev/null | head -1)
     if [[ -n "$LATEST_SUMMARY" ]]; then
       open "$LATEST_SUMMARY"
       echo "✅ Opened: $(basename "$LATEST_SUMMARY")"
@@ -125,7 +125,7 @@ case "$COMMAND" in
     
   list)
     echo "### Recent Recordings\n"
-    ls -lt /Users/eric/Projects/meeting-bot/output/transcripts/meet_*.txt 2>/dev/null | head -10 | while read line; do
+    ls -lt /Users/eric/Projects/mido-meet-bot/output/transcripts/meet_*.txt 2>/dev/null | head -10 | while read line; do
       FILENAME=$(echo "$line" | awk '{print $NF}' | xargs basename)
       SIZE=$(echo "$line" | awk '{print $5}')
       DATE=$(echo "$line" | awk '{print $6, $7, $8}')

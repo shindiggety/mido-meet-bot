@@ -1,6 +1,6 @@
 #!/bin/bash
 # @raycast.schemaVersion 1
-# @raycast.title 🛑 Stop Meeting Recording
+# @raycast.title Stop Meeting Recording
 # @raycast.mode silent
 # @raycast.packageName Mido Meet Bot
 # @raycast.icon 🛑
@@ -18,12 +18,12 @@ echo "✅ Recording stopped"
 echo "\n📝 Generating AI summary..."
 
 # Generate summary
-cd /Users/eric/Projects/meeting-bot
+cd /Users/eric/Projects/mido-meet-bot
 SUMMARY_OUTPUT=$(python3 scripts/summarize-meeting.py --latest 2>&1)
 echo "$SUMMARY_OUTPUT" | tail -5
 
 # Open summary
-LATEST_SUMMARY=$(ls -t /Users/eric/Projects/meeting-bot/output/summaries/*.md 2>/dev/null | head -1)
+LATEST_SUMMARY=$(ls -t /Users/eric/Projects/mido-meet-bot/output/summaries/*.md 2>/dev/null | head -1)
 if [[ -n "$LATEST_SUMMARY" ]]; then
   open "$LATEST_SUMMARY"
   echo ""

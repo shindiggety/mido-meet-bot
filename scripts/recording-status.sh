@@ -27,7 +27,7 @@ else
 fi
 
 echo "\n### Recent Recordings\n"
-ls -lt /Users/eric/Projects/meeting-bot/output/transcripts/meet_*.txt 2>/dev/null | head -5 | while read line; do
+ls -lt /Users/eric/Projects/mido-meet-bot/output/transcripts/meet_*.txt 2>/dev/null | head -5 | while read line; do
   FILENAME=$(basename $(echo "$line" | awk '{print $NF}'))
   SIZE=$(echo "$line" | awk '{print $5}')
   echo "- \`$FILENAME\` ($SIZE bytes)"

@@ -2,7 +2,7 @@
 # Quick aliases for meeting recording
 # Add these to your ~/.zshrc or source this file
 
-MEETING_BOT="/Users/eric/Projects/meeting-bot"
+MEETING_BOT="/Users/eric/Projects/mido-meet-bot"
 HARK="$MEETING_BOT/hark/.build/release/hark"
 REMOTE_URL="http://localhost:8473"
 OUTPUT_DIR="$MEETING_BOT/output/transcripts"
