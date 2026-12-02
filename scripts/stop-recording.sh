@@ -19,7 +19,7 @@ echo "\n📝 Generating AI summary..."
 
 # Generate summary
 cd /Users/eric/Projects/mido-meet-bot
-python3 scripts/summarize-meeting.py --latest > /dev/null 2>&1
+SUMMARY_RESULT=$(python3 scripts/summarize-meeting.py --latest 2>&1)
 
 # Open summary
 LATEST_SUMMARY=$(ls -t /Users/eric/Projects/mido-meet-bot/output/summaries/*.md 2>/dev/null | head -1)
@@ -27,8 +27,8 @@ if [[ -n "$LATEST_SUMMARY" ]]; then
   open "$LATEST_SUMMARY"
   echo "✅ Summary opened in editor"
 else
-  echo "❌ No summary found"
-  exit 1
+  echo "⚠️ No transcript found - check microphone permissions"
+  echo "Grant access in System Settings → Privacy & Security → Microphone"
 fi
 
 # Send notification
